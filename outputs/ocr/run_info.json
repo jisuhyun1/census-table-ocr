@@ -1,0 +1,14 @@
+{
+  "settings": {
+    "lang": "en",
+    "ocr_version": "PP-OCRv5",
+    "device": "cpu",
+    "enable_mkldnn": false,
+    "use_doc_orientation_classify": false,
+    "use_doc_unwarping": false,
+    "use_textline_orientation": false,
+    "return_word_box": false
+  },
+  "load_seconds": 41.8,
+  "predict_seconds": 139.6
+}

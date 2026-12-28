@@ -1,0 +1,101 @@
+{
+  "created_at": "2026-12-28T14:40:54+09:00",
+  "source": {
+    "title": "미국 인구조사국 1910 인구조사 보고서",
+    "published": 1913,
+    "table": "Table 1",
+    "pdf_page": 2,
+    "printed_page": 22,
+    "url": "https://www2.census.gov/library/publications/decennial/1910/volume-1/volume-1-p3.pdf",
+    "license": "퍼블릭 도메인(미국 연방정부 발행)",
+    "basis": "교안 'AI가 문서와 사진에서 무엇을 꺼내는가.pdf' 11쪽의 표기. 원문 PDF와 직접 대조하지 않음"
+  },
+  "input": {
+    "file": "input_census_table.png",
+    "sha256": "d38d03d669a47b3ba8c705c69e7c39c769bde9246c7699241c30af5fde78c524",
+    "size_px": [
+      1050,
+      505
+    ],
+    "dpi": 200,
+    "original_location": "바탕화면/에이전트 교안/input_census_table.png"
+  },
+  "models": {
+    "detection": {
+      "name": "PP-OCRv5_server_det",
+      "weights_sha256": "183146fe9d9910352f68482f623bcbbb9fa7b9e8fa1463b9ad288cef00524d2d"
+    },
+    "recognition": {
+      "name": "en_PP-OCRv5_mobile_rec",
+      "weights_sha256": "3ec8a97ed6cefe8568d3e2ee90bb193299b566a7661aa4fd52d224b96b59f66b"
+    }
+  },
+  "packages": {
+    "python": "3.12.16",
+    "paddlepaddle": "3.3.1",
+    "paddleocr": "3.8.0",
+    "paddlex": "3.8.0",
+    "numpy": "2.3.5",
+    "opencv-contrib-python": "4.10.0.84",
+    "pillow": "13.0.0"
+  },
+  "execution": {
+    "location": "로컬 PC",
+    "os": "Windows-11-10.0.26300-SP0",
+    "device": "cpu",
+    "load_seconds_including_model_download": 41.8,
+    "predict_seconds": 139.6
+  },
+  "settings": {
+    "paddleocr": {
+      "lang": "en",
+      "ocr_version": "PP-OCRv5",
+      "device": "cpu",
+      "enable_mkldnn": false,
+      "use_doc_orientation_classify": false,
+      "use_doc_unwarping": false,
+      "use_textline_orientation": false,
+      "return_word_box": false
+    },
+    "detection": {
+      "limit_side_len": 64,
+      "limit_type": "min",
+      "thresh": 0.3,
+      "max_side_limit": 4000,
+      "box_thresh": 0.6,
+      "unclip_ratio": 1.5
+    },
+    "recognition_score_threshold": 0.0,
+    "table_grid_px": {
+      "column_borders_x": [
+        672,
+        856
+      ],
+      "body_y": [
+        97,
+        455
+      ]
+    }
+  },
+  "review": {
+    "corrections": 5,
+    "needs_check": 2,
+    "sums_match": true,
+    "reviewed_by": "Claude가 확대 이미지로 대조. 사람의 검토는 아직 없음"
+  },
+  "scripts": [
+    "run_ocr.py",
+    "build_table.py"
+  ],
+  "outputs": [
+    "document.md",
+    "input_census_table.png",
+    "ocr_regions.png",
+    "raw_ocr.json",
+    "review.json",
+    "review_overlay.png",
+    "run_info.json",
+    "table.csv",
+    "text_boxes.csv"
+  ]
+}
